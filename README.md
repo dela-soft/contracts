@@ -2,7 +2,7 @@
 
 **Contracts** («DELTA:Contracts») – веб-приложение для **учёта контрагентов, договоров и сопутствующих документов**: доп. соглашения, акты, спецификации, счета-фактуры, платежи.
 
-Приложение проекта [DELTA+](https://github.com/dela-soft/delta). Шаблоны печатных форм готовятся и формируются в редакторе [Docs](https://github.com/dela-soft/docs) («DELTA:DOCS»). Подробнее: [обзор](docs/ru/overview.md).
+Приложение проекта [DELTA+](https://github.com/dela-soft/delta). Шаблоны печатных форм готовятся и формируются в редакторе [Docs](https://github.com/dela-soft/docs) («DELTA:DOCS»). Подробнее: [обзор](docs/ru/overview.md) / [overview](docs/en/overview.md).
 
 Демо: [https://contracts.delasoft.org](https://contracts.delasoft.org) (`user` / `user`). Только для ознакомления, не для реальных данных.
 
@@ -11,8 +11,9 @@
 | Language | Overview |
 |----------|----------|
 | Русский | [docs/ru/overview.md](docs/ru/overview.md) |
+| English | [docs/en/overview.md](docs/en/overview.md) |
 
-Русский – основной источник.
+Русский – основной источник; `docs/en/` – перевод.
 
 ## Развёртывание
 
