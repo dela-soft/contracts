@@ -1,4 +1,4 @@
-# Contracts – обзор
+# Договоры – обзор
 
 **DELTA:Contracts** – веб-приложение для автоматизированного учёта контрагентов, договоров и сопутствующих документов (доп. соглашения, акты, спецификации и прочее). Позволяет подготовить шаблоны документов и выполнить их автоматическое формирование с помощью редактора отчётов [Docs](https://github.com/dela-soft/docs) (DELTA:DOCS).
 
@@ -53,9 +53,9 @@
 | Для пользователей     | «DELTA:Contracts»                                        |
 | Демо                  | [contracts.delasoft.org](https://contracts.delasoft.org) |
 
-## В проекте DELTA+
+## В проекте DELTA
 
-См. [продукты и связи](https://github.com/dela-soft/delta/blob/main/docs/ru/products.md) в проекте **DELTA+**.
+См. [продукты и связи](https://github.com/dela-soft/delta/blob/main/docs/ru/products.md) в проекте **DELTA**.
 
 Кратко:
 

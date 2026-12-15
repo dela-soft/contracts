@@ -53,9 +53,9 @@ Tabular and statistical forms, contract, act and invoice templates are printed t
 | For users | "DELTA:Contracts" |
 | Demo | [contracts.delasoft.org](https://contracts.delasoft.org) |
 
-## In the DELTA+ project
+## In the DELTA project
 
-See [products and relationships](https://github.com/dela-soft/delta/blob/main/docs/en/products.md) in **DELTA+**.
+See [products and relationships](https://github.com/dela-soft/delta/blob/main/docs/en/products.md) in **DELTA**.
 
 In short:
 
