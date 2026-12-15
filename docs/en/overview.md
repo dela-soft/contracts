@@ -1,6 +1,6 @@
 # Contracts - overview
 
-**DELTA:Contracts** is a web app for keeping counterparties, contracts and related documents (addenda, acceptance acts, specifications, and so on). You can prepare document templates and generate them with the [Docs](https://github.com/dela-soft/docs) report editor (DELTA:DOCS).
+**DELTA:Contracts** is a web app for keeping counterparties, contracts and related documents (addenda, acceptance acts, specifications, and so on). You can prepare document templates and generate them with the [DELTA:DOCS](https://github.com/dela-soft/docs) report editor.
 
 The app is standalone and runs on the user's workstation (a server or a regular computer). It starts in Docker, independent of the OS (Windows, Linux, macOS). Data is stored in Postgres; templates and generated printouts are files on disk. Editing is done in dialog forms; data is reached through directories. UI languages: Russian and English.
 
@@ -12,7 +12,7 @@ The [demo](https://contracts.delasoft.org) is only for exploring features (`user
 - Counterparties: details and contacts
 - Contracts and addenda
 - Contract journals with automatic numbering
-- Document templates in [Docs](https://github.com/dela-soft/docs)
+- Document templates in [DELTA:DOCS](https://github.com/dela-soft/docs)
 - Print the counterparty list
 - Filter and print the contract list
 - User access control
@@ -43,7 +43,7 @@ For each contract type and related document you can prepare a hard-copy template
 - **Payments** - actual payment
 - **Documents** - scans of contracts, specifications, invoices and other files
 
-Tabular and statistical forms, contract, act and invoice templates are printed through **Docs**. Frequently used reports are under the **Print** menu (counterparty list, contract register); you can add your own forms.
+Tabular and statistical forms, contract, act and invoice templates are printed through **[DELTA:DOCS](https://github.com/dela-soft/docs)**. Frequently used reports are under the **Print** menu (counterparty list, contract register); you can add your own forms.
 
 ## Names
 
@@ -60,7 +60,7 @@ See [products and relationships](https://github.com/dela-soft/delta/blob/main/do
 In short:
 
 - **Contracts** - counterparties and contracts
-- **Docs** - print-form templates (`.dlt`, `.dtc`) and document generation
+- **[DELTA:DOCS](https://github.com/dela-soft/docs)** - print-form templates (`.dlt`, `.dtc`) and document generation
 - Template field fill-in - **dela-script**
 
 ## Русский
