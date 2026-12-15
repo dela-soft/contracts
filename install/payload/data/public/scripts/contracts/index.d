@@ -1,0 +1,17 @@
+include "enums/"
+include "routes.d"
+include "http_cache.d"
+include "models/model.d"
+
+include "models/account.d"
+include "models/address.d"
+include "models/bank.d"
+include "models/city.d"
+include "models/client.d"
+include "models/contact.d"
+include "models/contract.d"
+include "models/street.d"
+include "models/template.d"
+include "models/term.d"
+include "app.d"
+

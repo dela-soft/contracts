@@ -1,0 +1,25 @@
+# Архив install/payload/ → релиз «install»:
+# https://github.com/dela-soft/contracts/releases/download/install/delta-contracts.zip
+name: install
+
+on:
+  push:
+    branches: [main]
+    paths: ['install/payload/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd install/payload && zip -r ../../delta-contracts.zip .
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view install >/dev/null 2>&1 \
+            || gh release create install --title "DELTA:Contracts install" --notes "Архив DELTA:Contracts"
+          gh release upload install delta-contracts.zip --clobber

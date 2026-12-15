@@ -1,0 +1,86 @@
+{
+  "form": {
+    "name": "Список контрагентов",
+    "columns": [
+      {
+        "name": "№ п/п",
+        "title": "\"№\\nп/п\"",
+        "expression": "\"<textalign=right>\"+ИТОГ(\"npp\",1)+\".\"",
+        "width": 10
+      },
+      {
+        "name": "Адрес (почтовый)",
+        "title": "\"Почтовый адрес\"",
+        "expression": "ПОЧТ_АДРЕС",
+        "width": 0
+      },
+      {
+        "name": "Адрес (юридический)",
+        "title": "\"Юридический адрес\"",
+        "expression": "АДРЕС",
+        "width": 0
+      },
+      {
+        "name": "Контрагент",
+        "title": "\"Наименование контрагента\"",
+        "expression": "КОНТРАГЕНТ(0)",
+        "width": 0
+      },
+      {
+        "name": "Контрагент (отображаемое наименование)",
+        "title": "\"Наименование контрагента\"",
+        "expression": "КОНТРАГЕНТ(2)",
+        "width": 0
+      },
+      {
+        "name": "Контрагент (сокращенное наименование)",
+        "title": "\"Наименование контрагента\"",
+        "expression": "КОНТРАГЕНТ(1)",
+        "width": 0
+      },
+      {
+        "name": "Расчетный счет",
+        "title": "",
+        "expression": "СЧЕТ",
+        "width": 0
+      },
+      {
+        "name": "Телефон",
+        "title": "",
+        "width": 0,
+        "expression": "ТЕЛЕФОН"
+      },
+      {
+        "name": "УНП",
+        "title": "",
+        "expression": "\"<textalign=center>\"+УНП",
+        "width": 22
+      },
+      {
+        "name": "Факс",
+        "title": "",
+        "width": 0,
+        "expression": "ФАКС"
+      }
+    ],
+    "groups": [],
+    "sorts": [],
+    "filters": [],
+    "pageFormat": {
+      "orientation": 0,
+      "format": 1,
+      "width": 210,
+      "height": 297,
+      "workWidth": 180,
+      "workHeight": 277,
+      "margins": {
+        "top": 10,
+        "right": 10,
+        "bottom": 10,
+        "left": 20
+      }
+    },
+    "script": "include \"contracts/ru.d\"",
+    "localePath": ""
+  }
+}

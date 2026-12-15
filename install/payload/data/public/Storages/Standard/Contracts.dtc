@@ -1,0 +1,115 @@
+{
+  "form": {
+    "name": "Реестр договоров",
+    "columns": [
+      {
+        "name": "№ п/п",
+        "title": "\"№\\nп/п\"",
+        "expression": "\"<textalign=right>\"+ИТОГ(\"npp\",1)+\".\"",
+        "width": 10
+      },
+      {
+        "name": "Дата договора",
+        "title": "",
+        "expression": "ДАТА_ДОГОВОРА",
+        "width": 22
+      },
+      {
+        "name": "Дата и номер договора",
+        "title": "",
+        "expression": "\"<textalign=center>\"+СЦЕПИТЬ([ЛТЕКСТ(\"№\",НОМЕР_ДОГОВОРА), ЛТЕКСТ(\"от \",ДАТА_ДОГОВОРА)], \" \")",
+        "width": 30
+      },
+      {
+        "name": "Дата и номер договора [номер / дата]",
+        "title": "\"Дата и номер договора\"",
+        "expression": "\"<textalign=center>\"+СЦЕПИТЬ([ЛТЕКСТ(\"№\",НОМЕР_ДОГОВОРА), ЛТЕКСТ(\"от \",ДАТА_ДОГОВОРА)], \"\\n\")",
+        "width": 30
+      },
+      {
+        "name": "Дата начала",
+        "title": "",
+        "expression": "ДАТА_НАЧАЛА",
+        "width": 22
+      },
+      {
+        "name": "Дата окончания",
+        "title": "",
+        "expression": "ДАТА_ОКОНЧАНИЯ",
+        "width": 24
+      },
+      {
+        "name": "Контрагент",
+        "title": "\"Наименование контрагента\"",
+        "expression": "КОНТРАГЕНТ",
+        "width": 0
+      },
+      {
+        "name": "Контрагент (отображаемое наименование)",
+        "title": "\"Наименование контрагента\"",
+        "expression": "КОНТРАГЕНТ(2)",
+        "width": 0
+      },
+      {
+        "name": "Контрагент (сокращенное наименование)",
+        "title": "\"Наименование контрагента\"",
+        "expression": "КОНТРАГЕНТ(1)",
+        "width": 0
+      },
+      {
+        "name": "Номер договора",
+        "title": "",
+        "expression": "НОМЕР_ДОГОВОРА",
+        "width": 25
+      },
+      {
+        "name": "Расчетный счет",
+        "title": "",
+        "expression": "СЧЕТ",
+        "width": 70
+      },
+      {
+        "name": "Формат договора",
+        "title": "",
+        "expression": "ФОРМАТ_ДОГОВОРА",
+        "width": 0
+      }
+    ],
+    "groups": [
+      {
+        "id": 1,
+        "name": "По контрагентам",
+        "fields": "Client.Id",
+        "caption": "КОНТРАГЕНТ(0)",
+        "condition": "ПОЛЕ(\"Client.Id\")",
+        "autosize": 1,
+        "color": null
+      }
+    ],
+    "sorts": [
+      {
+        "id": 1,
+        "name": "По дате договора",
+        "fields": "date"
+      }
+    ],
+    "filters": [],
+    "pageFormat": {
+      "orientation": 0,
+      "format": 1,
+      "width": 210,
+      "height": 297,
+      "workWidth": 180,
+      "workHeight": 277,
+      "margins": {
+        "top": 10,
+        "right": 10,
+        "bottom": 10,
+        "left": 20
+      }
+    },
+    "script": "include \"contracts/ru.d\"",
+    "localePath": "",
+    "expander": "Contract.GetRawModels"
+  }
+}

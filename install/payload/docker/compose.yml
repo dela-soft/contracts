@@ -1,0 +1,104 @@
+name: ${project_name}
+
+networks:
+  default:
+    name: ${project_name}_network
+
+services:
+  contracts-db:
+    image: ${db_image}
+    container_name: ${project_name}-db
+    restart: unless-stopped
+    expose:
+      - "5432"
+    environment:
+      POSTGRES_DB: ${db_name}
+      POSTGRES_USER: ${db_user}
+      POSTGRES_PASSWORD: ${db_pass}
+    volumes:
+      - contracts_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ${db_healthcheck}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  contracts-migrator:
+    container_name: ${project_name}-migrator
+    image: ${migrator_image}
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ConnectionStrings__Contracts: ${db_connection}
+    depends_on:
+      contracts-db:
+        condition: service_healthy
+    restart: "no"
+
+  contracts-app:
+    container_name: ${project_name}-app
+    image: ${contracts_image}
+    user: "${delta_uid:-0}:${delta_gid:-0}"
+    expose:
+      - "8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Contracts: ${db_connection}
+      Jwt__Key: ${jwt_key}
+      Jwt__Issuer: ${jwt_issuer}
+      Jwt__Audience: ${jwt_audience}
+      DeltaPath: /app/delta
+      EditorPublicUrl: ${editor_public_url:-}
+    volumes:
+      - ${delta_path}:/app/delta
+    depends_on:
+      contracts-migrator:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  contracts-docs:
+    container_name: ${project_name}-docs
+    image: ${docs_image}
+    user: "${delta_uid:-0}:${delta_gid:-0}"
+    expose:
+      - "8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      AllowedHosts: "*"
+      DeltaPath: /app/delta
+      Editor__AppBase: ${editor_app_base:-/docs}
+      Licence__HubUrl: ${licence_hub_url:-https://hub.delasoft.org}
+      InterHttp__Schemes__host__BaseUrl: http://contracts-app:8080
+      InterHttp__Schemes__host__DefaultHeaders__Authorization: $${session.header.Authorization}
+    volumes:
+      - ${delta_path}:/app/delta
+    depends_on:
+      contracts-app:
+        condition: service_started
+    restart: unless-stopped
+
+  contracts-nginx:
+    container_name: ${project_name}-nginx
+    image: ${nginx_image:-nginx:1.27-alpine}
+    ports:
+      - "${http_port:-5085}:80"
+    environment:
+      EDITOR_PUBLIC_URL: ${editor_public_url:-}
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    command:
+      - /bin/sh
+      - -c
+      - |
+        printf 'window.CONTRACTS_HOST = { editorPublicUrl: "%s" };\n' "$$EDITOR_PUBLIC_URL" > /usr/share/nginx/html/host-config.js
+        exec nginx -g 'daemon off;'
+    depends_on:
+      contracts-app:
+        condition: service_started
+      contracts-docs:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  contracts_data:
